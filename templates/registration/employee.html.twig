@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription Employé - Entreprise{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h2>Inscription Employé</h2>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form_label(form.nom) }}
+                                {{ form_widget(form.nom) }}
+                                {{ form_errors(form.nom) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form_label(form.anneeNaissance) }}
+                                {{ form_widget(form.anneeNaissance) }}
+                                {{ form_errors(form.anneeNaissance) }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.profession) }}
+                        {{ form_widget(form.profession) }}
+                        {{ form_errors(form.profession) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.password) }}
+                        {{ form_widget(form.password) }}
+                        {{ form_errors(form.password) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.superiors) }}
+                        {{ form_widget(form.superiors) }}
+                        {{ form_errors(form.superiors) }}
+                        <small class="form-text text-muted">
+                            Vous devez sélectionner au moins un supérieur.
+                        </small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            S'inscrire
+                        </button>
+                        <a href="{{ path('app_registration') }}" class="btn btn-secondary">
+                            Retour
+                        </a>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

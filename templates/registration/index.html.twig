@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Entreprise{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h2>Choisissez votre type d'inscription</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Inscription Employé</h5>
+                                    <p class="card-text">
+                                        Inscrivez-vous en tant qu'employé. Vous devrez sélectionner au moins un supérieur.
+                                    </p>
+                                    <a href="{{ path('app_employee_registration') }}" class="btn btn-primary">
+                                        S'inscrire comme Employé
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Inscription Supérieur</h5>
+                                    <p class="card-text">
+                                        Inscrivez-vous en tant que supérieur. Vous aurez accès aux fonctionnalités de gestion.
+                                    </p>
+                                    <a href="{{ path('app_superior_registration') }}" class="btn btn-primary">
+                                        S'inscrire comme Supérieur
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

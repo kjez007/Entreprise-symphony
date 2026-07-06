@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes subordonnés - Supérieur{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user-tie"></i> Mes subordonnés</h2>
+                    <div class="btn-group float-end">
+                        <a href="{{ path('app_superior_employees') }}" class="btn btn-info">
+                            <i class="fas fa-users"></i> Tous les employés
+                        </a>
+                        <a href="{{ path('app_superior_profile') }}" class="btn btn-secondary">
+                            <i class="fas fa-user"></i> Mon profil
+                        </a>
+                        <a href="{{ path('app_superior_dashboard') }}" class="btn btn-primary">
+                            <i class="fas fa-home"></i> Tableau de bord
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if subordinates|length > 0 %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> Vous avez {{ subordinates|length }} employé(s) sous votre supervision.
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Date de naissance</th>
+                                        <th>Email</th>
+                                        <th>Profession</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for subordinate in subordinates %}
+                                        <tr>
+                                            <td><strong>{{ subordinate.nom }}</strong></td>
+                                            <td>{{ subordinate.anneeNaissance|date('d/m/Y') }}</td>
+                                            <td>{{ subordinate.email }}</td>
+                                            <td>{{ subordinate.profession }}</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="showDetails('{{ subordinate.nom }}', '{{ subordinate.anneeNaissance|date('d/m/Y') }}', '{{ subordinate.email }}', '{{ subordinate.profession }}')">
+                                                    <i class="fas fa-eye"></i> Détails
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i> Vous n'avez aucun employé sous votre supervision.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour les détails -->
+    <div class="modal fade" id="detailsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de l'employé</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Nom :</strong>
+                            <p id="modalNom"></p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Date de naissance :</strong>
+                            <p id="modalDateNaissance"></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Email :</strong>
+                            <p id="modalEmail"></p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Profession :</strong>
+                            <p id="modalProfession"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showDetails(nom, dateNaissance, email, profession) {
+            document.getElementById('modalNom').textContent = nom;
+            document.getElementById('modalDateNaissance').textContent = dateNaissance;
+            document.getElementById('modalEmail').textContent = email;
+            document.getElementById('modalProfession').textContent = profession;
+            new bootstrap.Modal(document.getElementById('detailsModal')).show();
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - Employé{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user"></i> Mon Profil</h2>
+                    <div class="btn-group float-end">
+                        <a href="{{ path('app_employee_dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Tableau de bord
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Informations personnelles</h4>
+                            <table class="table table-striped">
+                                <tr>
+                                    <th><strong>Nom :</strong></th>
+                                    <td>{{ employee.nom }}</td>
+                                </tr>
+                                <tr>
+                                    <th><strong>Date de naissance :</strong></th>
+                                    <td>{{ employee.anneeNaissance|date('d/m/Y') }}</td>
+                                </tr>
+                                <tr>
+                                    <th><strong>Email :</strong></th>
+                                    <td>{{ employee.email }}</td>
+                                </tr>
+                                <tr>
+                                    <th><strong>Profession :</strong></th>
+                                    <td>{{ employee.profession }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Mes supérieurs</h4>
+                            {% if employee.superiors|length > 0 %}
+                                <ul class="list-group">
+                                    {% for superior in employee.superiors %}
+                                        <li class="list-group-item">
+                                            <i class="fas fa-user-tie"></i> {{ superior.nom }} ({{ superior.email }})
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <div class="alert alert-warning">
+                                    Aucun supérieur assigné.
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Mes actions</h4>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <a href="{{ path('app_employee_communication') }}" class="btn btn-primary btn-lg w-100">
+                                        <i class="fas fa-comments"></i> Communication
+                                    </a>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <a href="{{ path('app_employee_demandes') }}" class="btn btn-info btn-lg w-100">
+                                        <i class="fas fa-list"></i> Mes demandes
+                                    </a>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <a href="{{ path('app_employee_dashboard') }}" class="btn btn-secondary btn-lg w-100">
+                                        <i class="fas fa-home"></i> Tableau de bord
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

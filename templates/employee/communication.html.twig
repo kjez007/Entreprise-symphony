@@ -1,0 +1,117 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Communication - Employé{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-comments"></i> Communication</h2>
+                    <div class="btn-group float-end">
+                        <a href="{{ path('app_employee_dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Tableau de bord
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Nouvelle demande</h4>
+                            {{ form_start(form) }}
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.type) }}
+                                {{ form_widget(form.type) }}
+                                {{ form_errors(form.type) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(form.superiors) }}
+                                {{ form_widget(form.superiors) }}
+                                {{ form_errors(form.superiors) }}
+                                <small class="form-text text-muted">
+                                    Sélectionnez le ou les supérieurs concernés par votre demande.
+                                </small>
+                            </div>
+
+                            <div class="mb-3" id="justification-field" style="display: none;">
+                                {{ form_label(form.justification) }}
+                                {{ form_widget(form.justification) }}
+                                {{ form_errors(form.justification) }}
+                                <small class="form-text text-muted">
+                                    Obligatoire pour les permissions d'absence.
+                                </small>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Envoyer la demande
+                                </button>
+                            </div>
+
+                            {{ form_end(form) }}
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Mes demandes récentes</h4>
+                            {% if demandes|length > 0 %}
+                                <div class="list-group">
+                                    {% for demande in demandes %}
+                                        <div class="list-group-item">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">{{ demande.getTypeLabel() }}</h6>
+                                                <small>{{ demande.dateCreation|date('d/m/Y H:i') }}</small>
+                                            </div>
+                                            <p class="mb-1">
+                                                <span class="badge bg-{{ demande.statut == 'en_attente' ? 'warning' : (demande.statut == 'approuve' ? 'success' : 'danger') }}">
+                                                    {{ demande.getStatutLabel() }}
+                                                </span>
+                                            </p>
+                                            {% if demande.reponseSuperieur %}
+                                                <p class="mb-1">
+                                                    <strong>Réponse :</strong> {{ demande.reponseSuperieur }}
+                                                </p>
+                                            {% endif %}
+                                            {% if demande.justification %}
+                                                <p class="mb-1">
+                                                    <strong>Justification :</strong> {{ demande.justification }}
+                                                </p>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="alert alert-info">
+                                    Vous n'avez aucune demande pour le moment.
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateFormFields() {
+            const typeSelect = document.querySelector('select[name="demande[type]"]');
+            const justificationField = document.getElementById('justification-field');
+            const justificationLabel = justificationField.querySelector('label');
+            const justificationTextarea = justificationField.querySelector('textarea');
+            
+            if (typeSelect.value === 'permission_absence') {
+                justificationField.style.display = 'block';
+                justificationLabel.textContent = 'Justification (obligatoire) *';
+                justificationTextarea.required = true;
+            } else {
+                justificationField.style.display = 'none';
+                justificationTextarea.required = false;
+            }
+        }
+
+        // Initialiser au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            updateFormFields();
+        });
+    </script>
+{% endblock %}

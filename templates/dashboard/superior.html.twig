@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de Bord Supérieur - Entreprise{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Tableau de Bord Supérieur</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <h4>Bonjour {{ app.user.nom }} !</h4>
+                        <p>Vous êtes maintenant connecté au système de gestion de l'entreprise.</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Mon Profil</h5>
+                                    <p class="card-text">Consultez vos informations personnelles.</p>
+                                    <a href="{{ path('app_superior_profile') }}" class="btn btn-primary">
+                                        <i class="fas fa-user"></i> Mon profil
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Mes Subordonnés</h5>
+                                    <p class="card-text">Gérez les employés sous votre supervision.</p>
+                                    <a href="{{ path('app_superior_subordinates') }}" class="btn btn-primary">
+                                        <i class="fas fa-user-tie"></i> Mes subordonnés
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Toutes les demandes</h5>
+                                    <p class="card-text">Consultez l'historique complet des demandes.</p>
+                                    <a href="{{ path('app_superior_demandes') }}" class="btn btn-primary">
+                                        <i class="fas fa-list"></i> Toutes les demandes
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Gestion Employés</h5>
+                                    <p class="card-text">Voir tous les employés de l'entreprise.</p>
+                                    <a href="{{ path('app_superior_employees') }}" class="btn btn-primary">
+                                        <i class="fas fa-users"></i> Voir les employés
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

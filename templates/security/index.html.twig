@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Entreprise{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h2>Choisissez votre type de connexion</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Connexion Employé</h5>
+                                    <p class="card-text">
+                                        Connectez-vous en tant qu'employé. Vous devrez sélectionner votre supérieur et votre profession.
+                                    </p>
+                                    <a href="{{ path('app_login_employee') }}" class="btn btn-primary">
+                                        Se connecter comme Employé
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Connexion Supérieur</h5>
+                                    <p class="card-text">
+                                        Connectez-vous en tant que supérieur avec votre email et mot de passe.
+                                    </p>
+                                    <a href="{{ path('app_login_superior') }}" class="btn btn-primary">
+                                        Se connecter comme Supérieur
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

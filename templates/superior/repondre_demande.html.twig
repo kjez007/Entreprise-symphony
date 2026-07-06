@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Répondre à la demande - Supérieur{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-reply"></i> Répondre à la demande</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Détails de la demande -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4>Détails de la demande</h4>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Employé :</th>
+                                        <td>{{ demande.employee.nom }} ({{ demande.employee.email }})</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Date de la demande :</th>
+                                        <td>{{ demande.dateCreation|date('d/m/Y H:i') }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Type de demande :</th>
+                                        <td><span class="badge bg-info">{{ demande.getTypeLabel() }}</span></td>
+                                    </tr>
+                                    {% if demande.justification %}
+                                        <tr>
+                                            <th>Justification :</th>
+                                            <td>{{ demande.justification }}</td>
+                                        </tr>
+                                    {% endif %}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de réponse -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>Votre réponse</h4>
+                            {{ form_start(form) }}
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.statut) }}
+                                {{ form_widget(form.statut) }}
+                                {{ form_errors(form.statut) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(form.reponseSuperieur) }}
+                                {{ form_widget(form.reponseSuperieur) }}
+                                {{ form_errors(form.reponseSuperieur) }}
+                                <small class="form-text text-muted">
+                                    Obligatoire si vous rejetez la demande.
+                                </small>
+                            </div>
+
+                            <div class="btn-group">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Envoyer la réponse
+                                </button>
+                                <a href="{{ path('app_superior_demandes_en_attente') }}" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Retour
+                                </a>
+                            </div>
+
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const statutSelect = document.querySelector('select[name="demande_reponse[statut]"]');
+            const reponseField = document.querySelector('textarea[name="demande_reponse[reponseSuperieur]"]');
+            const reponseLabel = document.querySelector('label[for="demande_reponse_reponseSuperieur"]');
+            
+            function updateReponseField() {
+                if (statutSelect.value === 'rejete') {
+                    reponseField.required = true;
+                    reponseLabel.innerHTML = reponseLabel.innerHTML.replace('(si applicable)', '(obligatoire)');
+                } else {
+                    reponseField.required = false;
+                    reponseLabel.innerHTML = reponseLabel.innerHTML.replace('(obligatoire)', '(si applicable)');
+                }
+            }
+            
+            statutSelect.addEventListener('change', updateReponseField);
+            updateReponseField();
+        });
+    </script>
+{% endblock %}

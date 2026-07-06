@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tous les employés - Supérieur{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-users"></i> Gestion Employés</h2>
+                    <div class="btn-group float-end">
+                        <a href="{{ path('app_superior_subordinates') }}" class="btn btn-info">
+                            <i class="fas fa-user-tie"></i> Mes subordonnés
+                        </a>
+                        <a href="{{ path('app_superior_profile') }}" class="btn btn-secondary">
+                            <i class="fas fa-user"></i> Mon profil
+                        </a>
+                        <a href="{{ path('app_superior_dashboard') }}" class="btn btn-primary">
+                            <i class="fas fa-home"></i> Tableau de bord
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if employees|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Date de naissance</th>
+                                        <th>Email</th>
+                                        <th>Profession</th>
+                                        <th>Supérieurs</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for employee in employees %}
+                                        <tr>
+                                            <td><strong>{{ employee.nom }}</strong></td>
+                                            <td>{{ employee.anneeNaissance|date('d/m/Y') }}</td>
+                                            <td>{{ employee.email }}</td>
+                                            <td>{{ employee.profession }}</td>
+                                            <td>
+                                                {% for superior in employee.superiors %}
+                                                    <span class="badge bg-secondary">{{ superior.nom }}</span>
+                                                {% endfor %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Aucun employé trouvé dans l'entreprise.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

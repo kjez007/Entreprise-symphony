@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion Employé - Entreprise{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h2>Connexion Employé</h2>
+                </div>
+                <div class="card-body">
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{{ path('app_login_employee') }}">
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Adresse email</label>
+                            <input type="email" name="email" id="email" class="form-control" 
+                                   value="{{ last_username }}" required autofocus>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="superior" class="form-label">Supérieur</label>
+                            <select name="superior" id="superior" class="form-control" required>
+                                <option value="">Choisissez votre supérieur</option>
+                                {% for superior in superiors %}
+                                    <option value="{{ superior.id }}">{{ superior.nom }} ({{ superior.email }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="profession" class="form-label">Profession</label>
+                            <select name="profession" id="profession" class="form-control" required>
+                                <option value="">Choisissez votre profession</option>
+                                {% for profession in professions %}
+                                    <option value="{{ profession }}">{{ profession }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <input type="password" name="password" id="password" class="form-control" required>
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                Se connecter
+                            </button>
+                            <a href="{{ path('app_login') }}" class="btn btn-secondary">
+                                Retour
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

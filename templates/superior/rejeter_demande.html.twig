@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rejeter la demande - Supérieur{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-times"></i> Rejeter la demande</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Détails de la demande -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4>Détails de la demande</h4>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Employé :</th>
+                                        <td>{{ demande.employee.nom }} ({{ demande.employee.email }})</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Date de la demande :</th>
+                                        <td>{{ demande.dateCreation|date('d/m/Y H:i') }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Type de demande :</th>
+                                        <td><span class="badge bg-info">{{ demande.getTypeLabel() }}</span></td>
+                                    </tr>
+                                    {% if demande.justification %}
+                                        <tr>
+                                            <th>Justification :</th>
+                                            <td>{{ demande.justification }}</td>
+                                        </tr>
+                                    {% endif %}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de rejet -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>Motif du rejet</h4>
+                            <form method="post" action="{{ path('app_superior_rejeter_demande', {'id': demande.id}) }}">
+                                <div class="mb-3">
+                                    <label for="motif" class="form-label">Motif du rejet *</label>
+                                    <textarea name="motif" id="motif" class="form-control" rows="4" required 
+                                              placeholder="Veuillez expliquer pourquoi vous rejetez cette demande..."></textarea>
+                                </div>
+
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Attention :</strong> Cette action est irréversible. L'employé sera notifié du rejet.
+                                </div>
+
+                                <div class="btn-group">
+                                    <button type="submit" class="btn btn-danger">
+                                        <i class="fas fa-times"></i> Confirmer le rejet
+                                    </button>
+                                    <a href="{{ path('app_superior_demandes_en_attente') }}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> Annuler
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

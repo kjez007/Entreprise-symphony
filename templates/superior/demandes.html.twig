@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Toutes les demandes - Supérieur{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-list"></i> Toutes les demandes</h2>
+                    <div class="btn-group float-end">
+                        <a href="{{ path('app_superior_demandes_en_attente') }}" class="btn btn-warning">
+                            <i class="fas fa-clock"></i> Demandes en attente
+                        </a>
+                        <a href="{{ path('app_superior_dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-home"></i> Tableau de bord
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if demandes|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Employé</th>
+                                        <th>Type de demande</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for demande in demandes %}
+                                        <tr>
+                                            <td>{{ demande.dateCreation|date('d/m/Y H:i') }}</td>
+                                            <td>{{ demande.employee.nom }} ({{ demande.employee.email }})</td>
+                                            <td>
+                                                <span class="badge bg-info">{{ demande.getTypeLabel() }}</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-{{ demande.statut == 'en_attente' ? 'warning' : (demande.statut == 'approuve' ? 'success' : 'danger') }}">
+                                                    {{ demande.getStatutLabel() }}
+                                                </span>
+                                                {% if demande.dateReponse %}
+                                                    <br><small>{{ demande.dateReponse|date('d/m/Y H:i') }}</small>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if demande.statut == 'en_attente' %}
+                                                    <a href="{{ path('app_superior_repondre_demande', {'id': demande.id}) }}" class="btn btn-sm btn-primary">
+                                                        <i class="fas fa-reply"></i> Répondre
+                                                    </a>
+                                                    <a href="{{ path('app_superior_approuver_demande', {'id': demande.id}) }}" class="btn btn-sm btn-success" onclick="return confirm('Approuver cette demande ?')">
+                                                        <i class="fas fa-check"></i> Approuver
+                                                    </a>
+                                                    <a href="{{ path('app_superior_rejeter_demande', {'id': demande.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Rejeter cette demande ?')">
+                                                        <i class="fas fa-times"></i> Rejeter
+                                                    </a>
+                                                {% endif %}
+                                                {% if demande.justification %}
+                                                    <button class="btn btn-sm btn-info" onclick="showJustification('{{ demande.justification|e('js') }}')">
+                                                        <i class="fas fa-eye"></i> Justification
+                                                    </button>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            Aucune demande trouvée.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour la justification -->
+    <div class="modal fade" id="justificationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Justification de la demande</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="justificationContent"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showJustification(justification) {
+            document.getElementById('justificationContent').textContent = justification;
+            new bootstrap.Modal(document.getElementById('justificationModal')).show();
+        }
+    </script>
+{% endblock %}
